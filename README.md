@@ -1,7 +1,7 @@
 # Glunch’s Teleportation Incident
 
-**Minecraft Java 26.2 · Fabric · Server-side**  
-[Русская инструкция](README.ru.md) · [Test and build notes](docs/testing.md)
+**Minecraft Java 26.2 · Fabric · Server-side**
+[Test and build notes](docs/testing.md)  
 
 An administrator calls a ringed red orb into the sky. As the timer runs down, a red and green vortex spreads behind it. A blue column drops from the orb, reaches underground and expands in a circle. Every player it reaches is scattered to a random point in a chosen rectangle, 500 blocks above their position at the moment of contact.
 
