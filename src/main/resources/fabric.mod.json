@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tpincident",
+  "version": "${version}",
+  "name": "Glunch’s Teleportation Incident",
+  "description": "A server-side teleportation event with a growing ringed orb, a swirling sky and an expanding pillar of light.",
+  "authors": ["Glunch"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["glunch.tpincident.TeleportationIncident"] },
+  "accessWidener": "tpincident.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "java": ">=25",
+    "minecraft": "26.2",
+    "fabric-api-base": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}

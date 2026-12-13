@@ -1,0 +1,74 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = 'glunch.tpincident'
+version = "${mod_version}+${minecraft_version}"
+base { archivesName = rootProject.name }
+
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+    clientTest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/tpincident.accesswidener')
+    mods {
+        tpincident { sourceSet sourceSets.main }
+        tpincident_tests { sourceSet sourceSets.gametest }
+        tpincident_visual_tests { sourceSet sourceSets.clientTest }
+    }
+    runs {
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            vmArg '-Dvexbot.stats.url='
+            def folder = project.hasProperty('compat') ? 'compat' : 'gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file(folder + '/results.xml').get().asFile}"
+            runDir "build/${folder}"
+        }
+        clientTest {
+            client()
+            source sourceSets.clientTest
+            vmArg '-Dfabric.client.gametest'
+            programArgs '--width', '1366', '--height', '768'
+            runDir project.hasProperty('shaders') ? 'build/shader-test' : 'build/client-test'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Only these modules are used at runtime. Fabric Loader resolves duplicates.
+    include 'net.fabricmc.fabric-api:fabric-api-base:2.0.4+ece063239e'
+    include 'net.fabricmc.fabric-api:fabric-command-api-v2:3.1.0+00cb03469e'
+    include 'net.fabricmc.fabric-api:fabric-lifecycle-events-v1:4.1.4+29b6eb019e'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+tasks.register('dist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+}
+tasks.named('build') { finalizedBy 'dist' }
