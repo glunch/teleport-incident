@@ -53,12 +53,12 @@ public final class TeleportationIncident implements ModInitializer {
             Destination area = Destination.parse(StringArgumentType.getString(ctx, "x1_x2_z1_z2"));
             Incident event = new Incident(center, radius, area, now, activation);
             level.getDataStorage().computeIfAbsent(IncidentStore.TYPE).add(event);
-            LOG.info("Координаты: {} {} {}. Время до активации: {}. Радиус: {}. Измерение: {}.",
+            LOG.info("Coordinates: {} {} {}. Time before activation: {}. Radius: {}. Dimension: {}.",
                 coordinate(center.x), coordinate(center.y), coordinate(center.z), delay, coordinate(radius),
                 level.dimension().identifier());
             return 1;
         } catch (IllegalArgumentException | ArithmeticException e) {
-            LOG.warn("Отклонена команда /tpincident: {}", e.getMessage());
+            LOG.warn("Command declined /tpincident: {}", e.getMessage());
             return 0;
         }
     }
@@ -69,7 +69,7 @@ public final class TeleportationIncident implements ModInitializer {
 
     static long delayMillis(String text) {
         Matcher matcher = TIME.matcher(text);
-        if (!matcher.matches()) throw new IllegalArgumentException("Ожидается время в формате 30s, 5m, 2h или 1d");
+        if (!matcher.matches()) throw new IllegalArgumentException("Time is expected in format of 30s, 5m, 2h or 1d");
         long unit = switch (matcher.group(2)) {
             case "s" -> 1_000L;
             case "m" -> 60_000L;

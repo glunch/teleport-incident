@@ -42,9 +42,9 @@ final class Incident {
     private Incident(Vec3 center, double radius, Destination area, long start, long activation,
                      int beamTick, Set<UUID> transported) {
         if (!(Math.abs(center.x) <= LIMIT && Math.abs(center.z) <= LIMIT && Math.abs(center.y) < 20_000_000)) {
-            throw new IllegalArgumentException("Координаты сферы вне мира");
+            throw new IllegalArgumentException("Coordinates of an orb are outside the world");
         }
-        if (!(radius > 0 && radius <= LIMIT)) throw new IllegalArgumentException("Радиус должен быть положительным");
+        if (!(radius > 0 && radius <= LIMIT)) throw new IllegalArgumentException("Radius has to be positive");
         this.center = center;
         this.radius = radius;
         this.destination = area;

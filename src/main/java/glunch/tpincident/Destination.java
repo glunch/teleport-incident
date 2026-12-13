@@ -21,16 +21,16 @@ record Destination(double minX, double maxX, double minZ, double maxZ) {
         if (minZ > maxZ) { double a = minZ; minZ = maxZ; maxZ = a; }
         if (!(minX >= -Incident.LIMIT && maxX <= Incident.LIMIT &&
               minZ >= -Incident.LIMIT && maxZ <= Incident.LIMIT)) {
-            throw new IllegalArgumentException("Границы назначения выходят за пределы мира");
+            throw new IllegalArgumentException("The boundaries extend beyond the world");
         }
     }
 
     static Destination parse(String input) {
         String[] parts = input.strip().split("\\s*,\\s*|\\s+", -1);
-        if (parts.length != 4) throw new IllegalArgumentException("Ожидаются четыре координаты: x1 x2 z1 z2");
+        if (parts.length != 4) throw new IllegalArgumentException("Four coordinates are expected: x1 x2 z1 z2");
         double[] v = new double[4];
         for (int i = 0; i < v.length; i++) {
-            if (!NUMBER.matcher(parts[i]).matches()) throw new IllegalArgumentException("Ожидается число");
+            if (!NUMBER.matcher(parts[i]).matches()) throw new IllegalArgumentException("A number is expected");
             v[i] = Double.parseDouble(parts[i]);
         }
         return new Destination(v[0], v[1], v[2], v[3]);
